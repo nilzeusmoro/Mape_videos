@@ -8,6 +8,9 @@ const ENLACES = [
   { a: "/mi-lista", texto: "Mi lista" },
 ];
 
+/** El logo vive en public/. BASE_URL añade «/Mape_videos/» cuando está en GitHub Pages. */
+const LOGO = `${import.meta.env.BASE_URL}logo-mape.png`;
+
 export function Cabecera() {
   const navigate = useNavigate();
   const [texto, setTexto] = useState("");
@@ -23,7 +26,7 @@ export function Cabecera() {
       <div className="contenedor cabecera__interior">
         <Link to="/" className="marca" aria-label="MAPE, ir al inicio">
           <span className="marca__logo">
-            <img src="/mape-logo.png" alt="MAPE" />
+            <img src={LOGO} alt="MAPE" />
           </span>
           <span className="marca__icono" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" focusable="false">
