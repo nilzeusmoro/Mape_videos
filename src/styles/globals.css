@@ -431,3 +431,25 @@ input:focus-visible {
   background: #000;
   object-fit: contain;
 }
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.marca__logo {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.marca__logo img {
+  display: block;
+  height: 3rem;
+  width: auto;
+}
