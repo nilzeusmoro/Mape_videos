@@ -1,0 +1,207 @@
+/* Portada rotativa "Mape": a ancho completo, con la primera fila de videos subiendo sobre ella */
+.destacado {
+  position: relative;
+  margin-inline: calc(var(--margen) * -1); /* anula el margen lateral de <main>: llega al borde */
+  overflow: hidden;
+  background: var(--vt-ink);
+}
+
+.destacado__diapositiva {
+  position: relative;
+  min-height: clamp(340px, 44vw, 480px);
+  display: flex;
+  align-items: flex-end;
+  animation: destacado-entrada 0.6s ease both;
+}
+
+.destacado__fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.destacado__velo {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 11, 14, 0.92) 0%, rgba(11, 11, 14, 0.6) 45%, rgba(11, 11, 14, 0.15) 100%),
+    linear-gradient(0deg, var(--vt-ink) 0%, transparent 45%), rgba(11, 11, 14, 0.35);
+}
+
+.destacado__contenido {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  width: min(44rem, 100%);
+  padding: 2rem var(--margen) calc(3.5rem + var(--solape));
+}
+.destacado__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.destacado__titulo {
+  max-width: 9em;
+  font-size: clamp(2.2rem, 4.3vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.destacado__descripcion {
+  margin: 0;
+  max-width: 38rem;
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  color: #d4d4d8;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.destacado__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.3rem;
+}
+.destacado__acciones .boton {
+  padding: 0.7rem 1.4rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+}
+
+/* ---------- Control: indicadores + pausa ---------- */
+.destacado__control {
+  position: absolute;
+  left: var(--margen);
+  right: var(--margen);
+  bottom: calc(var(--solape) + 1.1rem);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.destacado__indicadores {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+  max-width: 320px;
+}
+.destacado__indicadores li {
+  flex: 1;
+}
+
+/* El botón mide 24 px de alto (zona táctil) y la barra visible 4 px. */
+.destacado__indicador {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.destacado__indicador::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.28);
+  transition: background 0.2s;
+}
+.destacado__indicador:hover::before {
+  background: rgba(255, 255, 255, 0.55);
+}
+.destacado__indicador:focus-visible {
+  outline: 2px solid var(--vt-mint);
+  outline-offset: 2px;
+}
+
+.destacado__relleno {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--vt-ember);
+  transform-origin: left;
+  animation: destacado-llenar var(--intervalo, 7s) linear forwards;
+}
+.destacado__relleno.es-pausado {
+  animation-play-state: paused;
+}
+
+.destacado__pausa {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  color: var(--vt-text);
+  background: rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+}
+.destacado__pausa:hover {
+  background: var(--vt-surface-hi);
+}
+.destacado__pausa:focus-visible,
+.destacado__sonido:focus-visible {
+  outline: 2px solid var(--vt-mint);
+  outline-offset: 2px;
+}
+
+/* ---------- Sonido del video de fondo ---------- */
+.destacado__sonido {
+  position: absolute;
+  right: var(--margen);
+  bottom: calc(var(--solape) + 0.9rem);
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: var(--vt-text);
+  background: rgba(0, 0, 0, 0.65);
+  font: 700 0.9rem var(--vt-font);
+  cursor: pointer;
+}
+.destacado__sonido:hover {
+  background: var(--vt-surface-hi);
+}
+
+@keyframes destacado-llenar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes destacado-entrada {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .destacado__sonido {
+    bottom: calc(var(--solape) + 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destacado__diapositiva {
+    animation: none;
+  }
+}

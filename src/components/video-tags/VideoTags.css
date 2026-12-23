@@ -1,0 +1,269 @@
+/* ==========================================================
+   Etiquetas de video "Mape"
+   Inspiradas en las plataformas de streaming, con identidad propia:
+   esquina recortada (chaflán), rojo y turquesa sobre negro.
+   ========================================================== */
+
+/* Los tokens --vt-* viven en src/styles/tokens.css */
+
+/* ---------- Base común ---------- */
+.vt-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--vt-font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--vt-text);
+  background: var(--vt-surface-hi);
+  /* esquina superior derecha recortada: sello visual de la familia */
+  clip-path: polygon(0 0, calc(100% - var(--vt-cut)) 0, 100% var(--vt-cut), 100% 100%, 0 100%);
+  padding-right: calc(0.6rem + 2px);
+}
+
+/* ---------- Estado ---------- */
+.vt-status--new {
+  background: var(--vt-mint);
+  color: #06312d;
+}
+.vt-status--soon {
+  background: var(--vt-sand);
+  color: #3b2f17;
+}
+.vt-status--top {
+  background: var(--vt-ember);
+  color: #fff;
+}
+.vt-status--leaving {
+  background: var(--vt-danger);
+  color: #3b0510;
+}
+
+.vt-status__rank {
+  font-size: 0.95rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Clasificación por edad ---------- */
+.vt-rating {
+  background: transparent;
+  clip-path: none;
+  padding: 0.15rem 0.5rem;
+  border: 1.5px solid currentColor;
+  border-radius: var(--vt-radius);
+  color: var(--vt-text);
+}
+.vt-rating--all {
+  color: var(--vt-mint);
+}
+.vt-rating--7 {
+  color: var(--vt-sand);
+}
+.vt-rating--12 {
+  color: #ffd166;
+}
+.vt-rating--16 {
+  color: var(--vt-ember);
+}
+.vt-rating--18 {
+  color: var(--vt-danger);
+}
+
+.vt-rating__reason {
+  color: var(--vt-muted);
+  font-weight: 500;
+}
+
+/* ---------- Calidad ---------- */
+.vt-quality {
+  background: transparent;
+  clip-path: none;
+  border-radius: 3px;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--vt-text);
+  box-shadow: inset 0 0 0 1.5px var(--vt-muted);
+}
+.vt-quality--hdr,
+.vt-quality--4k {
+  color: var(--vt-sand);
+  box-shadow: inset 0 0 0 1.5px var(--vt-sand);
+}
+
+/* ---------- Géneros ---------- */
+.vt-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vt-genre {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--vt-muted);
+  font-weight: 500;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+button.vt-genre {
+  cursor: pointer;
+  border: 0;
+}
+button.vt-genre:hover,
+button.vt-genre:focus-visible {
+  background: var(--vt-surface-hi);
+  color: var(--vt-text);
+}
+
+/* ---------- Duración ---------- */
+.vt-duration {
+  background: rgba(11, 11, 14, 0.82);
+  backdrop-filter: blur(4px);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Progreso ---------- */
+.vt-progress {
+  display: grid;
+  gap: 0.3rem;
+  font-family: var(--vt-font);
+  font-size: 0.72rem;
+  color: var(--vt-muted);
+}
+.vt-progress__track {
+  height: 4px;
+  background: var(--vt-surface-hi);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.vt-progress__fill {
+  height: 100%;
+  background: var(--vt-ember);
+  border-radius: 2px;
+}
+
+/* ==========================================================
+   Tarjeta de video
+   ========================================================== */
+.vt-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  padding: 0;
+  text-align: left;
+  font-family: var(--vt-font);
+  color: var(--vt-text);
+  background: var(--vt-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.vt-card:hover,
+.vt-card:focus-visible {
+  transform: translateY(-6px) scale(1.03);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+.vt-card:focus-visible {
+  outline: 2px solid var(--vt-mint);
+  outline-offset: 3px;
+}
+
+.vt-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--vt-surface-hi);
+}
+.vt-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.vt-card__corner-tl {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.vt-card__corner-tl .vt-tag {
+  padding: 0.35rem calc(0.9rem + 2px) 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.vt-card__corner-tl .vt-status__rank {
+  font-size: 1.15rem;
+}
+
+/* Botón de reproducir que aparece al pasar el ratón */
+.vt-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--vt-ember);
+  color: #fff;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.8);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  pointer-events: none;
+}
+.vt-card:hover .vt-card__play,
+.vt-card:focus-visible .vt-card__play {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.vt-card__corner-br {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+}
+
+.vt-card__body {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.8rem 0.9rem 0.95rem;
+}
+.vt-card__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.vt-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-card,
+  .vt-card__play,
+  .vt-genre {
+    transition: none;
+  }
+  .vt-card:hover,
+  .vt-card:focus-visible {
+    transform: none;
+  }
+}

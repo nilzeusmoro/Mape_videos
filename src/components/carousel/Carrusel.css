@@ -1,0 +1,175 @@
+/* Carrusel horizontal "Mape": flechas con el chaflán de la familia de etiquetas. */
+.carrusel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.carrusel__titulo {
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  font-weight: 800;
+}
+
+.carrusel__vista {
+  position: relative;
+  --desvanecer-izq: 0px;
+  --desvanecer-der: 0px;
+}
+.carrusel__vista[data-atras="true"] {
+  --desvanecer-izq: 2.5rem;
+}
+.carrusel__vista[data-adelante="true"] {
+  --desvanecer-der: 2.5rem;
+}
+
+.carrusel__carril {
+  display: flex;
+  gap: 1.1rem;
+  margin: 0;
+  /* aire para la elevación, el zoom y la sombra de las tarjetas; el margen negativo conserva la alineación */
+  margin-inline: -0.6rem;
+  padding: 0.9rem 0.6rem 1rem;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.6rem;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--desvanecer-izq),
+    #000 calc(100% - var(--desvanecer-der)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--desvanecer-izq),
+    #000 calc(100% - var(--desvanecer-der)),
+    transparent 100%
+  );
+}
+.carrusel__carril::-webkit-scrollbar {
+  display: none;
+}
+
+.carrusel {
+  --ancho-item: clamp(220px, 24vw, 280px);
+}
+
+.carrusel__item {
+  flex: 0 0 var(--ancho-item);
+  scroll-snap-align: start;
+}
+.carrusel__item img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.carrusel__vista[data-arrastrando="true"] .carrusel__carril {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* ---------- Flechas ---------- */
+.carrusel__flecha {
+  position: absolute;
+  top: 0.9rem; /* igual al relleno superior del carril */
+  height: calc(var(--ancho-item) * 9 / 16); /* solo sobre la imagen 16:9, no sobre el texto */
+  z-index: 2;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: var(--vt-text);
+  background: rgba(11, 11, 14, 0.82);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    background 0.2s;
+}
+.carrusel__flecha[hidden] {
+  display: none;
+}
+.carrusel__flecha--atras {
+  left: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--vt-cut) 100%, 0 calc(100% - var(--vt-cut)));
+}
+.carrusel__flecha--adelante {
+  right: 0;
+  clip-path: polygon(0 0, calc(100% - var(--vt-cut)) 0, 100% var(--vt-cut), 100% 100%, 0 100%);
+}
+
+.carrusel__vista:hover .carrusel__flecha[aria-disabled="false"],
+.carrusel__flecha[aria-disabled="false"]:focus-visible {
+  opacity: 1;
+}
+.carrusel__flecha:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--vt-mint);
+  outline-offset: -2px;
+}
+.carrusel__flecha[aria-disabled="true"] {
+  pointer-events: none;
+}
+.carrusel__flecha:hover {
+  background: var(--vt-ember);
+  color: #fff;
+}
+
+/* En pantallas táctiles se desliza con el dedo */
+@media (hover: none) {
+  .carrusel__flecha {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrusel__flecha {
+    transition: none;
+  }
+}
+
+/* ---------- Variante «ranking» (Lo más visto): número grande + tarjeta ---------- */
+.carrusel--ranking {
+  --ancho-item: clamp(240px, 22vw, 300px);
+  --ancho-numero: 3.4rem;
+}
+.carrusel--ranking .carrusel__item {
+  flex-basis: calc(var(--ancho-item) + var(--ancho-numero));
+}
+.carrusel--ranking .carrusel__flecha--atras {
+  left: calc(var(--ancho-numero) - 0.9rem);
+}
+
+.ranking-item {
+  position: relative;
+  padding-left: calc(var(--ancho-numero) - 0.9rem);
+}
+.ranking-item__numero {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  font-family: var(--vt-font-marca);
+  font-size: 6.5rem;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.4);
+  transition: -webkit-text-stroke-color 0.2s;
+  pointer-events: none;
+  user-select: none;
+}
+.ranking-item:hover .ranking-item__numero,
+.ranking-item:focus-within .ranking-item__numero {
+  -webkit-text-stroke-color: var(--vt-ember);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ranking-item__numero {
+    transition: none;
+  }
+}

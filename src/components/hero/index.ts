@@ -1,0 +1,1 @@
+export { Destacado } from "./Destacado";

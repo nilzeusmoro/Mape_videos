@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.env
+coverage
+
+# Videos pesados: se copian a mano en public/videos/
+public/videos/*.mp4

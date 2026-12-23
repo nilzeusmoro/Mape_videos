@@ -1,0 +1,21 @@
+/* Tokens de diseño: cambia aquí la paleta de toda la app */
+:root {
+  --vt-ink: #0b0b0e;
+  --vt-surface: #17171c;
+  --vt-surface-hi: #333338;
+  --vt-text: #f5f5f7;
+  --vt-muted: #a1a1aa;
+  --vt-ember: #e5251c; /* rojo de marca */
+  --vt-mint: #22c3a0;
+  --vt-sand: #f2e6cf;
+  --vt-danger: #ff5d73;
+
+  --vt-radius: 6px;
+  --vt-cut: 7px; /* tamaño del chaflán */
+  --vt-font: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --vt-font-marca: "Bebas Neue", "Oswald", Impact, "Arial Narrow", sans-serif;
+
+  --margen: 1.5rem; /* margen lateral de toda la app */
+  --solape: 4.5rem; /* cuánto sube la primera fila sobre la portada */
+  --alto-cabecera: 4.3rem;
+}
